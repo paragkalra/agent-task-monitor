@@ -1,0 +1,3 @@
+interface:
+  display_name: "Multi-Agent GitHub Workflow"
+  short_description: "Agent-neutral issue to PR workflow with review tracking"
