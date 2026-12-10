@@ -1,6 +1,6 @@
 ---
 name: vibistic-seo-cards-sync
-description: Keep each Vibistic app's SEO feature cards ("What Vibistic <App> does"), its search Q&A, home title and description, JSON-LD and llms.txt in step with what the app really does. Use whenever a user-visible feature is added, removed or changed in a vibistic-hq app (in the same PR, before merging), whenever a change makes an existing card or answer false, and when asked to review or refresh the apps' SEO cards. Every claim must match the code.
+description: 'Keep each Vibistic app''s SEO feature cards ("What Vibistic <App> does"), its search Q&A, home title and description, JSON-LD and llms.txt in step with what the app really does. Use whenever a user-visible feature is added, removed or changed in a vibistic-hq app (in the same PR, before merging), whenever a change makes an existing card or answer false, and when asked to review or refresh the apps'' SEO cards. Every claim must match the code.'
 ---
 
 # Vibistic SEO cards sync

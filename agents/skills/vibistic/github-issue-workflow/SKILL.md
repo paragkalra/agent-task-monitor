@@ -1,6 +1,6 @@
 ---
 name: github-issue-workflow
-description: Standard workflow for taking a GitHub issue (or a raw feature/bug request) in any repo through to a merged, deployed PR: create the issue if missing, branch from fresh main, implement, open a PR, get Codex to review, address feedback in a loop, merge, then deploy and verify live. Claude codes, Codex reviews. Use whenever asked to work a GitHub issue, implement a feature/fix, or open/land a PR, in any repo.
+description: 'Standard workflow for taking a GitHub issue (or a raw feature/bug request) in any repo through to a merged, deployed PR: create the issue if missing, branch from fresh main, implement, open a PR, get Codex to review, address feedback in a loop, merge, then deploy and verify live. Claude codes, Codex reviews. Use whenever asked to work a GitHub issue, implement a feature/fix, or open/land a PR, in any repo.'
 ---
 
 # GitHub issue → merged PR workflow
@@ -21,6 +21,8 @@ Point Codex at the plan file's actual content and reasoning (not a diff: there i
 If Codex finds real issues with the plan, address them (update the plan file, or explain why a finding doesn't hold) before moving to step 3: same iterate-until-clean discipline as the PR loop, just one step earlier. Skip this step only for plans trivial enough that entering Plan Mode was arguably unnecessary in the first place.
 
 ## 3. Branch from fresh main
+
+The commands below say `main`; use the repo's real default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`), which may be `master`.
 
 ```bash
 git fetch origin
@@ -48,7 +50,7 @@ Make the change on the branch. Keep commits scoped to the issue, with no unrelat
 
 ## 6. Get Codex review
 
-Claude codes, Codex reviews. Codex has no externally-authorable memory or skill for this (its `~/.codex/skills` come from marketplace installs, not something we write into, and its `memories_*.sqlite` is internal-only), so the review depth has to be specified in the prompt every time we invoke it, since that's the one thing we fully control.
+Claude codes, Codex reviews. Codex sees only the prompt and the files it reads, so the review depth is spelled out in the prompt every time, rather than left to whatever skills or settings Codex happens to have.
 
 Always run `codex review` with an explicit prompt requiring:
 1. A **thorough** review: not just a surface pass; actually reason about correctness, edge cases, and interaction with the rest of the codebase.
@@ -83,7 +85,7 @@ Once the review is satisfied, mark the PR ready (`gh pr ready <number>`): that s
 
 ## 10. Deploy
 
-After merging, always deploy the change if the repo has a deploy mechanism; don't stop at "merged." Sync local `main` to the merged commit, build, and deploy using whatever mechanism the repo actually uses (check for a deploy script, CI/CD pipeline, or existing deploy history before assuming). For a Cloudflare Pages project this looks like:
+After merging, always deploy the change if the repo has a deploy mechanism; don't stop at "merged." Sync the local default branch to the merged commit, build, and deploy using whatever mechanism the repo actually uses (check for a deploy script, CI/CD pipeline, or existing deploy history before assuming). For a Cloudflare Pages project this looks like:
 
 ```bash
 git checkout main

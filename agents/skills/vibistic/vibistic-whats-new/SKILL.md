@@ -1,6 +1,6 @@
 ---
 name: vibistic-whats-new
-description: Write the day's release notes for vibistic.com/whats-new ("What's New"), covering every Vibistic app in short, plain words like App Store or Google Play release notes. Run at the end of every day (optionally with a date, YYYY-MM-DD, default today in Pacific time), or with a range to backfill older days. Gathers what merged and went live across the vibistic-hq repos, writes one JSON file per day, then ships it through the usual PR, Codex review, merge and deploy.
+description: 'Write the day''s release notes for vibistic.com/whats-new ("What''s New"), covering every Vibistic app in short, plain words like App Store or Google Play release notes. Run at the end of every day (optionally with a date, YYYY-MM-DD, default today in Pacific time), or with a range to backfill older days. Gathers what merged and went live across the vibistic-hq repos, writes one JSON file per day, then ships it through the usual PR, Codex review, merge and deploy.'
 ---
 
 # Vibistic What's New
@@ -17,11 +17,15 @@ Check which days already have a file (`ls src/content/whats-new/`) and skip them
 
 ## 1. Gather
 
+List, per Pacific-time day, every merged PR and every direct commit to the default branch in the app repos that reach visitors, for example:
+
 ```bash
-python3 gather.py FIRST [LAST]   # gather.py sits beside this file
+gh pr list --repo vibistic-hq/<repo> --state merged --search "merged:<FIRST>..<LAST>" --json number,title,mergedAt
+gh api "repos/vibistic-hq/<repo>/commits?since=<FIRST>T00:00:00Z&until=<LAST>T23:59:59Z" --jq '.[] | [.sha, .commit.message]'
+# the API works in UTC: widen the window by a day, then sort each item into its Pacific-time day
 ```
 
-It lists, per Pacific-time day, every merged PR and every direct commit in the repos that reach visitors, with dependency bumps removed. vibistic-shared and vibistic-iex-data are marked "context only": a shared change reaches visitors on the day an app bumps to it and deploys, so write the note for that app on that day.
+Match direct commits to PRs by commit SHA (a PR's merge commit), not by title. Drop dependency updates (Dependabot PRs, lockfile-only changes), but not product changes whose title happens to start with "Bump". vibistic-shared and vibistic-iex-data are context only, for PRs and direct commits alike: a shared change reaches visitors on the day an app bumps to it and deploys, so write the note for that app on that day.
 
 For every candidate, read the PR (`gh pr view N --repo vibistic-hq/<repo> --json body`) and, when the title is unclear, the diff. Decide from what a visitor sees, not from the title.
 
@@ -29,7 +33,7 @@ For every candidate, read the PR (`gh pr view N --repo vibistic-hq/<repo> --json
 
 In: new features, new content people notice (a new country, subject, grade, language, topics in bulk), visible improvements, fixes a visitor could have hit, launches.
 
-Out: tests, docs, CI, refactors, dependency updates, internal tools, reviews, anything behind a flag or not yet deployed, and changes undone the same day (list only the net result). Look for `Revert` commits and PRs in the gather output: a reverted change is not live (Codex caught a reverted Visa fix listed for 2026-07-31). A security fix is at most "Safer ..." in one line; never describe the hole.
+Out: tests, docs, CI, refactors, dependency updates, internal tools, reviews, anything behind a flag or not yet deployed, and changes undone the same day (list only the net result). Look for `Revert` commits and PRs in the step 1 list: a reverted change is not live (Codex caught a reverted Visa fix listed for 2026-07-31). A security fix is at most "Safer ..." in one line; never describe the hole.
 
 Only what was live that day. If a PR merged but deployed later, use the deploy day (check the PR comments and the deploy log). Real dates only: never move a change to fill a quiet day; quiet days are simply not listed.
 
@@ -52,7 +56,7 @@ In the vibistic-website repo, following `github-issue-workflow` (one issue per r
 1. Write the day files.
 2. Gate: `npx tsc --noEmit`, `npm test`, `npm run build` (the build refuses any bad file).
 3. Look at the page: `npx astro preview stop; npx astro preview --port 4329` (the preview is a background daemon, so stop the old one first or it serves the previous build), then open `/whats-new` at desktop and phone width, light and dark.
-4. Codex review (sequential, `codex exec -c model=gpt-6.1-sol --sandbox read-only`): give it the gather output and ask it to check every note against its PR for accuracy, overclaims, missed visitor-facing changes and plain language. Post its findings as a PR comment, fix, repeat until clean.
+4. Codex review (sequential, `codex exec -c model=gpt-6.1-sol --sandbox read-only`): give it the step 1 list and ask it to check every note against its PR for accuracy, overclaims, missed visitor-facing changes and plain language. Post its findings as a PR comment, fix, repeat until clean.
 5. Merge (`gh pr ready`, then `gh pr merge --squash`), deploy (`npm run build && npx wrangler deploy`), and check the live page shows the new days (`curl -s https://vibistic.com/whats-new | grep <a new title>`).
 6. Update the progress note ("covered through YYYY-MM-DD").
 

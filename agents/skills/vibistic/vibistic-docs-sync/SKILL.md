@@ -1,6 +1,6 @@
 ---
 name: vibistic-docs-sync
-description: Keep the "Vibistic <Name>: How It Works" Claude Docs (Claude Artifacts) in step with the code. Use after any significant or important change to a vibistic-hq app or component ships (merged and deployed): a feature added, removed or changed in a user-visible way; a rename; a new limit, cost, data source, provider, model or security rule; an architecture, infrastructure, CI or deploy change. Also use when asked to "update the docs/artifacts" for recent work. Finds the matching doc(s), updates only what the change made stale, and reports the link.
+description: 'Keep the "Vibistic <Name>: How It Works" Claude Docs (Claude Artifacts) in step with the code. Use after any significant or important change to a vibistic-hq app or component ships (merged and deployed): a feature added, removed or changed in a user-visible way; a rename; a new limit, cost, data source, provider, model or security rule; an architecture, infrastructure, CI or deploy change. Also use when asked to "update the docs/artifacts" for recent work. Finds the matching doc(s), updates only what the change made stale, and reports the link.'
 ---
 
 # Vibistic docs sync
@@ -25,7 +25,7 @@ When unsure, read the doc's relevant section: if nothing in it is now false or m
 
 ## Which doc
 
-Keep the doc links in one list (the source of truth; add new docs there). Map the change to its app doc and to every component doc it touches:
+Keep the doc links in one list you own, for example a `docs-links.md` file next to this skill or in your notes (the source of truth; create it on first use and add new docs there). Map the change to its app doc and to every component doc it touches:
 
 | Repo (vibistic-hq) | App doc |
 |---|---|
