@@ -283,3 +283,7 @@ If your agents prefer direct HTTP calls, use the local API on
 ```bash
 python3 -m unittest discover -s agent_task_monitor/tests
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
