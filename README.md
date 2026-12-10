@@ -52,7 +52,8 @@ agent-task-monitor/
 │   └── tests/
 └── agents/
     └── skills/
-        └── multi-agent-github-workflow/
+        ├── multi-agent-github-workflow/
+        └── vibistic/            # Vibistic's own skills, as examples
 ```
 
 ## Run the dashboard
